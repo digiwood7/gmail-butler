@@ -1,0 +1,20 @@
+{
+  "_doc": "이 파일을 config.json 으로 복사해서 쓴다. 라벨 이름, 한 번에 훑을 메일 개수, 알림 채널을 정한다.",
+
+  "labels": {
+    "cleanup": "Cleanup",
+    "newsletter": "Newsletter",
+    "finance": "Finance"
+  },
+
+  "scan_limit": 90,
+
+  "notifier": "console",
+
+  "_notifier_안내": "console 이면 터미널에 출력만 한다. telegram 이면 아래 bot_token/chat_id 로 알림을 보낸다. 텔레그램을 안 쓸 거면 telegram 섹션은 지워도 된다.",
+
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  }
+}

@@ -1,0 +1,25 @@
+# 비밀/개인 데이터 — 절대 커밋 금지
+data/
+config.json
+rules.json
+client_secret.json
+client_secret*.json
+token*.json
+
+# 파이썬
+*.pyc
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller 빌드 산출물
+build/
+dist/
+*.spec
+
+# OS/에디터
+.DS_Store
+.idea/
+.vscode/

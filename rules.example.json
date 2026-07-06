@@ -1,0 +1,66 @@
+{
+  "_doc": "Gmail 자동분류 규칙. 이 파일을 rules.json 으로 복사한 뒤 키워드/화이트리스트만 고치면 된다. cleanup.py 가 실행 시 rules.json 을 읽는다. 모든 매칭은 소문자 부분일치(대소문자 무시)다.",
+
+  "_priority": [
+    "1. whitelist_emails  — 어떤 규칙에도 걸리지 않고 무조건 받은편지함에 남는다 (최우선)",
+    "2. must_see_keywords — 중요 키워드가 잡히면 광고/발신자 규칙을 모두 무력화하고, 격리 대신 '알림'만 보낸다",
+    "3. cleanup_sender_only + ad_pitch — 발신자/광고 영업 패턴은 must_see 가 없을 때만 즉시 정리",
+    "4. junk_biz > newsletter > finance > cleanup — 위에서 안 걸리면 이 순서로 라벨 격리"
+  ],
+
+  "_예시안내": "아래 값은 이해를 돕는 일반 예시일 뿐이다. 본인 메일함에 맞게 자유롭게 바꿔라.",
+
+  "newsletter_keywords": [
+    "뉴스레터", "소식지", "newsletter", "구독", "업데이트", "digest", "weekly"
+  ],
+
+  "finance_keywords": [
+    "영수증", "청구서", "결제", "세금계산서", "카드", "invoice", "receipt", "payment", "billing"
+  ],
+
+  "cleanup_keywords": [
+    "(광고)", "할인", "쿠폰", "이벤트", "sale", "promotion", "unsubscribe", "특가", "세일"
+  ],
+
+  "cleanup_sender_only_keywords": [
+    "noreply", "no-reply", "donotreply", "notifications", "marketing"
+  ],
+
+  "cleanup_brand_keywords": [
+    "shoppingmall", "example-shop"
+  ],
+
+  "force_cleanup_senders": [
+    "ads@example-marketing.com"
+  ],
+
+  "conditional_cleanup_rules": [
+    {
+      "sender_contains": "orders@example-store.com",
+      "keyword_any": ["일일 주문현황", "daily report"],
+      "note": "특정 발신자의 특정 제목/본문만 정리로 보낸다(그 발신자의 다른 메일은 살림). must_see 도 무력화한다."
+    }
+  ],
+
+  "ad_pitch_keywords": [
+    "상위노출 도와드립니다", "매출을 올려", "무료로 홍보", "제휴 제안드립니다", "마케팅 대행"
+  ],
+
+  "junk_biz_keywords": [
+    "협찬", "제휴문의"
+  ],
+
+  "must_see_keywords": [
+    "견적", "계약", "발주", "문의", "urgent", "긴급", "송금", "입금확인", "서명요청"
+  ],
+
+  "must_see_ad_exclusion_keywords": [
+    "무료견적", "견적비교", "특가", "홍보", "이벤트", "광고"
+  ],
+
+  "whitelist_emails": [
+    {"email": "boss@example.com",    "note": "상사 — 무조건 받은편지함에 남김"},
+    {"email": "client@example.com",  "note": "주요 거래처"},
+    {"email": "billing@yourbank.example", "note": "은행 청구서(격리하지 않고 직접 확인)"}
+  ]
+}
